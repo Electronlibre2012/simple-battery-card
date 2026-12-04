@@ -11,6 +11,8 @@ Trois batteries alignées, telle qu'affichée dans Home Assistant :
 
 ![Three batteries side by side](example-dashboard-3battery.png)
 
+[![Open your Home Assistant instance and open a repository inside the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Electronlibre2012&repository=simple-battery-card&category=plugin)
+
 ## Pourquoi ce fork
 
 La carte amont met le nom et la pastille d'état (« Veille », « Charge »…) sur la même
