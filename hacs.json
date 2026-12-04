@@ -1,6 +1,6 @@
 {
   "name": "Simple Battery Card",
-  "filename": "simple-battery-card.zip",
-  "zip_release": true,
-  "render_readme": true
+  "filename": "simple-battery-card.js",
+  "render_readme": true,
+  "homeassistant": "2026.11.0"
 }
