@@ -2,6 +2,5 @@
   "name": "Simple Battery Card",
   "filename": "simple-battery-card.zip",
   "zip_release": true,
-  "render_readme": true,
-  "type": "module"
+  "render_readme": true
 }
