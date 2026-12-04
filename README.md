@@ -5,6 +5,12 @@ quelle paire « niveau + puissance »), **fork allégé** de
 [zendure-dashboard-card](https://github.com/zarzak12/zendure-dashboard-card) v1.5.3
 (auteur : zarzak12, licence MIT conservée).
 
+## Aperçu
+
+Trois batteries alignées, telle qu'affichée dans Home Assistant :
+
+![Three batteries side by side](example-dashboard-3battery.png)
+
 ## Pourquoi ce fork
 
 La carte amont met le nom et la pastille d'état (« Veille », « Charge »…) sur la même
