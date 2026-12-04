@@ -117,6 +117,9 @@ cards:
         :host { margin: 2px !important; }    # 4 px entre deux cadres voisins
 ```
 
+Un exemple complet à trois batteries côte à côte est fourni dans
+[`example-dashboard-3battery.yaml`](example-dashboard-3battery.yaml).
+
 ## Options
 
 | Option | Défaut | Description |

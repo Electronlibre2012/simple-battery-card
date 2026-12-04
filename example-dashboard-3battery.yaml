@@ -13,7 +13,7 @@ cards:
     power_label: "IN/OUT"
     card_mod:
       style: |
-        :host { margin: 4px !important; }
+        :host { margin: 2px !important; }
 
   - type: custom:simple-battery-card
     name: Zendure1
@@ -25,7 +25,7 @@ cards:
     power_label: "IN/OUT"
     card_mod:
       style: |
-        :host { margin: 4px !important; }
+        :host { margin: 2px !important; }
 
   - type: custom:simple-battery-card
     name: Zendure2
@@ -37,4 +37,4 @@ cards:
     power_label: "IN/OUT"
     card_mod:
       style: |
-        :host { margin: 4px !important; }
+        :host { margin: 2px !important; }
