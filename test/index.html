@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Battery Card — test harness</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 18px;
+        background: #111;
+        color: #eee;
+        font-family: Roboto, system-ui, sans-serif;
+        --card-background-color: #1c1c1c;
+        --primary-text-color: #f2f2f2;
+        --secondary-text-color: #9a9a9a;
+        --primary-color: #12a150;
+        --ha-card-border-radius: 12px;
+      }
+      ha-card {
+        background: var(--card-background-color);
+        border-radius: var(--ha-card-border-radius);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+        max-width: 340px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid" id="grid"></div>
+
+    <script src="../dist/simple-battery-card.js"></script>
+    <script>
+      const states = {
+        "sensor.battery_state_of_capacity": {
+          entity_id: "sensor.battery_state_of_capacity",
+          state: "68",
+          attributes: { friendly_name: "Huawei SoC" },
+        },
+        "sensor.battery_charge_discharge_power": {
+          entity_id: "sensor.battery_charge_discharge_power",
+          state: "-210",
+          attributes: { unit_of_measurement: "W" },
+        },
+      };
+
+      const hass = {
+        language: "fr",
+        themes: { darkMode: true },
+        states,
+        callWS: async (msg) => {
+          const pts = [];
+          const now = Date.now();
+          for (let i = 0; i < 40; i++) {
+            pts.push({
+              lu: Math.floor((now - i * 36 * 60 * 1000) / 1000),
+              s: String(30 + Math.round(50 * Math.abs(Math.sin(i / 7)))),
+            });
+          }
+          return { [msg.entity_ids[0]]: pts.reverse() };
+        },
+      };
+
+      const configs = [
+        {
+          type: "custom:simple-battery-card",
+          name: "Huawei",
+          soc_entity: "sensor.battery_state_of_capacity",
+          charge_entity: "sensor.battery_charge_discharge_power",
+          invert_battery: true,
+        },
+      ];
+
+      const grid = document.getElementById("grid");
+      configs.forEach((cfg) => {
+        const el = document.createElement("simple-battery-card");
+        grid.appendChild(el);
+        el.setConfig(cfg);
+        el.hass = hass;
+      });
+      // Second hass update must NOT rebuild the DOM (wave must keep running).
+      setTimeout(() => {
+        states["sensor.battery_state_of_capacity"].state = "55";
+        configs.forEach((_c, i) => (grid.children[i].hass = hass));
+      }, 1500);
+    </script>
+  </body>
+</html>

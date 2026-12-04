@@ -1,0 +1,25 @@
+# Exemple minimal : une seule batterie.
+# Aucune dépendance autre que simple-battery-card.
+type: custom:simple-battery-card
+name: Huawei
+soc_entity: sensor.battery_state_of_capacity
+charge_entity: sensor.battery_charge_discharge_power
+invert_battery: true
+show_history: true
+show_alerts: true
+
+# Besoin de plusieurs batteries alignées sans rien bricoler ?
+# Englobe la carte dans une grille native qui se replie toute seule en
+# une colonne sur mobile :
+#
+# type: grid
+# style:
+#   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))
+# square: false
+# columns: 1
+# cards:
+#   - type: custom:simple-battery-card
+#     name: Huawei
+#     soc_entity: sensor.battery_state_of_capacity
+#     charge_entity: sensor.battery_charge_discharge_power
+#     invert_battery: true
