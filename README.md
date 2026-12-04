@@ -114,7 +114,7 @@ cards:
     invert_battery: true
     card_mod:
       style: |
-        :host { margin: 6px !important; }   # 12 px entre deux cadres voisins
+        :host { margin: 4px !important; }    # 8 px entre deux cadres voisins
 ```
 
 ## Options
