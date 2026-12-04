@@ -7,6 +7,8 @@ charge_entity: sensor.battery_charge_discharge_power
 invert_battery: true
 show_history: true
 show_alerts: true
+flow_threshold: 0        # affiche la puissance même au repos
+power_label: "IN/OUT"    # sinon ENTRÉE / SORTIE selon la langue
 
 # Besoin de plusieurs batteries alignées sans rien bricoler ?
 # Englobe la carte dans une grille native qui se replie toute seule en
