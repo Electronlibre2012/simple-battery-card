@@ -1,0 +1,40 @@
+type: custom:vertical-stack-in-card
+title: Batteries
+horizontal: true
+cards:
+  - type: custom:simple-battery-card
+    name: Huawei
+    soc_entity: sensor.battery_state_of_capacity
+    charge_entity: sensor.battery_charge_discharge_power
+    invert_battery: true
+    show_history: true
+    show_alerts: true
+    flow_threshold: 0
+    power_label: "IN/OUT"
+    card_mod:
+      style: |
+        :host { margin: 4px !important; }
+
+  - type: custom:simple-battery-card
+    name: Zendure1
+    soc_entity: sensor.hyper_2000_1_electric_level
+    charge_entity: sensor.hyper_2000_1_output_pack_power
+    show_history: true
+    show_alerts: true
+    flow_threshold: 0
+    power_label: "IN/OUT"
+    card_mod:
+      style: |
+        :host { margin: 4px !important; }
+
+  - type: custom:simple-battery-card
+    name: Zendure2
+    soc_entity: sensor.hyper_2000_2_electric_level
+    charge_entity: sensor.hyper_2000_2_output_pack_power
+    show_history: true
+    show_alerts: true
+    flow_threshold: 0
+    power_label: "IN/OUT"
+    card_mod:
+      style: |
+        :host { margin: 4px !important; }
